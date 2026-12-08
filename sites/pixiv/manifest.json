@@ -1,0 +1,76 @@
+{
+  "id": "pixiv",
+  "name": "Pixiv",
+  "coreApi": 1,
+  "version": "1.2.0",
+  "order": 10,
+  "stability": "stable",
+  "defaultDriver": "cookie_api",
+  "drivers": [
+    { "id": "cookie_api", "label": "⚡ Cookie直投（裏で高速送信）" },
+    { "id": "ext_browser", "label": "🌐 拡張ブラウザ（画面を開いて入力・投稿）" }
+  ],
+  "auth": {
+    "type": "cookie",
+    "defaultDomain": ".pixiv.net",
+    "fallbackCookieName": "PHPSESSID",
+    "cookieTarget": {
+      "urls": ["https://www.pixiv.net", "https://accounts.pixiv.net"],
+      "domains": ["pixiv.net", ".pixiv.net"]
+    },
+    "siteUrl": "https://www.pixiv.net",
+    "loginUrl": "https://accounts.pixiv.net/login",
+    "helpTitle": "Pixivの PHPSESSID コピー方法（10秒で完了）",
+    "helpSteps": [
+      "普段のブラウザで pixiv.net にログインして開く",
+      "F12 → 上部タブ「アプリケーション (Application)」",
+      "左メニュー「ストレージ」→「Cookie」→「https://www.pixiv.net」",
+      "PHPSESSID の値をダブルクリックしてコピーし、上に貼り付け"
+    ]
+  },
+  "media": {
+    "accepts": ["images", "gif"],
+    "preferredOrder": ["images", "gif"],
+    "maxImages": 200,
+    "maxImageMb": 32
+  },
+  "formFields": [
+    {
+      "key": "auto_submit",
+      "type": "checkbox",
+      "label": "投稿ボタンまで自動で押す（拡張ブラウザ時）",
+      "default": true,
+      "drivers": ["ext_browser"]
+    },
+    {
+      "key": "visibility",
+      "type": "select",
+      "label": "公開範囲",
+      "default": "public",
+      "options": [
+        { "value": "public", "label": "公開" },
+        { "value": "mypixiv", "label": "マイピク限定" },
+        { "value": "private", "label": "非公開" },
+        { "value": "unlisted", "label": "URLを知っている人のみ" }
+      ]
+    },
+    {
+      "key": "is_ai",
+      "type": "checkbox",
+      "label": "AI生成作品",
+      "default": false
+    }
+  ],
+  "timeouts": {
+    "healthcheckMs": 10000,
+    "postMs": 180000
+  },
+  "captionHint": "Pixiv用タイトル(32字以内)、説明文(リンクやこだわりを含む)、タグ(最大10個・うごイラ等)",
+  "captionSpec": {
+    "hint": "Pixiv用タイトル(32字以内)、説明文(リンクやこだわりを含む)、タグ(最大10個・うごイラ等)",
+    "maxTitle": 32,
+    "maxCaption": 3000,
+    "defaultTags": ["うごイラ", "アニメーション", "animation"],
+    "includeR18Tag": true
+  }
+}

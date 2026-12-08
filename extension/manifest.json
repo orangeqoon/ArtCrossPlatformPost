@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "CrossPost Studio Session Sync",
+  "version": "1.7.2",
+  "description": "ローカルサーバーから受け取った設定・レシピに従ってCookie同期とブラウザ投稿代行を行う汎用エンジン。",
+  "permissions": [
+    "cookies",
+    "tabs",
+    "storage",
+    "scripting",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1:19890/*",
+        "http://localhost:19890/*"
+      ],
+      "js": ["studio_bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "url": "https://www.pinterest.com/pin-creation-tool/",
+  "initialDelayMs": 1500,
+  "fileInput": {
+    "selectors": ["input[type=\"file\"]"],
+    "timeoutMs": 15000,
+    "waitAfterMs": 2000,
+    "missingError": "Pinterestのファイル選択欄が見つかりませんでした（ログイン状態を確認してください）"
+  },
+  "steps": [
+    {
+      "op": "fill",
+      "field": "title",
+      "selectors": [
+        "input[id*=\"pin-draft-title\"]",
+        "input[placeholder*=\"タイトル\"]",
+        "input[placeholder*=\"title\" i]",
+        "input[aria-label*=\"タイトル\"]",
+        "input[aria-label*=\"title\" i]"
+      ],
+      "timeoutMs": 12000
+    },
+    {
+      "op": "fill_rich",
+      "field": "description",
+      "selectors": [
+        "[data-test-id*=\"pin-draft-description\"] [contenteditable=\"true\"]",
+        "div[role=\"textbox\"][contenteditable=\"true\"]",
+        "textarea[placeholder*=\"説明\"]",
+        "textarea[placeholder*=\"description\" i]",
+        "[contenteditable=\"true\"]"
+      ],
+      "timeoutMs": 8000
+    },
+    {
+      "op": "fill",
+      "field": "link",
+      "selectors": [
+        "input[id*=\"pin-draft-link\"]",
+        "input[placeholder*=\"リンク\"]",
+        "input[placeholder*=\"link\" i]",
+        "input[type=\"url\"]"
+      ],
+      "timeoutMs": 5000
+    },
+    {
+      "op": "select_dropdown_text",
+      "field": "board_name",
+      "fallbackFirst": true,
+      "openSelectors": ["[data-test-id=\"board-dropdown-select-button\"]"],
+      "optionSelectors": "[data-test-id*=\"board-row\"], [role=\"option\"], [role=\"menuitem\"]",
+      "waitOpenMs": 800
+    }
+  ],
+  "submit": {
+    "selectors": [
+      "[data-test-id=\"board-dropdown-save-button\"]",
+      "[data-test-id=\"storyboard-creation-nav-done-button\"]"
+    ],
+    "textPattern": "^(公開|Publish)$",
+    "waitBeforeMs": 1500,
+    "timeoutMs": 25000,
+    "waitAfterMs": 3000
+  },
+  "waitingMessage": "Pinterest投稿画面への自動入力が完了しました。内容とボードを確認して『公開』ボタンを押してください。",
+  "publishedMessage": "Pinterestの公開ボタンを自動クリックしました。"
+}

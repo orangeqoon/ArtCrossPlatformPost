@@ -1,0 +1,56 @@
+{
+  "id": "cara",
+  "name": "Cara",
+  "coreApi": 1,
+  "version": "1.3.0",
+  "order": 30,
+  "stability": "stable",
+  "defaultDriver": "ext_browser",
+  "drivers": [
+    { "id": "ext_browser", "label": "🌐 拡張ブラウザ（Cloudflare回避・推奨）" },
+    { "id": "cookie_api", "label": "⚡ Cookie直投（環境により403）" }
+  ],
+  "auth": {
+    "type": "cookie",
+    "defaultDomain": ".cara.app",
+    "cookieTarget": {
+      "urls": ["https://cara.app"],
+      "domains": ["cara.app", ".cara.app"]
+    },
+    "siteUrl": "https://cara.app",
+    "loginUrl": "https://cara.app",
+    "helpTitle": "Cara の投稿方式と設定",
+    "helpSteps": [
+      "【おすすめ: 🌐 拡張ブラウザ方式】普段の Chrome で cara.app にログインしておくだけで、Cloudflare ブロックを受けずに自動入力できます。",
+      "【⚡ Cookie直投】サーバー環境によっては Cloudflare (HTTP 403) で弾かれるため、通常は拡張ブラウザ方式をご利用ください。"
+    ]
+  },
+  "media": {
+    "accepts": ["gif", "images"],
+    "preferredOrder": ["gif", "images"],
+    "maxImages": 1,
+    "maxImageMb": 10,
+    "gifMaxDim": 640,
+    "gifFps": 12
+  },
+  "formFields": [
+    {
+      "key": "auto_submit",
+      "type": "checkbox",
+      "label": "投稿ボタンまで自動で押す（OFFなら入力後に手動確認）",
+      "default": true,
+      "drivers": ["ext_browser"]
+    }
+  ],
+  "timeouts": {
+    "healthcheckMs": 10000,
+    "postMs": 120000
+  },
+  "captionHint": "Cara用キャプション (クリエイターコミュニティ向け英語+日本語) とタグ",
+  "captionSpec": {
+    "hint": "Cara用キャプション (クリエイターコミュニティ向け英語+日本語) とタグ",
+    "maxTitle": 100,
+    "maxCaption": 1000,
+    "defaultTags": ["animation", "art"]
+  }
+}

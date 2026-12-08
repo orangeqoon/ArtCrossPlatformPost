@@ -1,0 +1,54 @@
+{
+  "id": "niconico_seiga",
+  "name": "ニコニコ静画",
+  "coreApi": 1,
+  "version": "0.1.2",
+  "order": 50,
+  "stability": "experimental",
+  "defaultDriver": "ext_browser",
+  "drivers": [
+    { "id": "ext_browser", "label": "🌐 拡張ブラウザ（公式フォーム自動入力・推奨）" }
+  ],
+  "auth": {
+    "type": "cookie",
+    "defaultDomain": ".nicovideo.jp",
+    "cookieTarget": {
+      "urls": ["https://seiga.nicovideo.jp", "https://www.nicovideo.jp"],
+      "domains": ["nicovideo.jp", ".nicovideo.jp", "seiga.nicovideo.jp"]
+    },
+    "siteUrl": "https://seiga.nicovideo.jp",
+    "loginUrl": "https://account.nicovideo.jp/login?site=seiga",
+    "helpTitle": "ニコニコ静画の投稿方式と設定",
+    "helpSteps": [
+      "【🌐 拡張ブラウザ方式】普段の Chrome で seiga.nicovideo.jp にログインしておくだけで、投稿画面（/illust/create）を開いて画像・タイトル・説明文・タグを自動入力します。",
+      "初回はカテゴリ選択等の確認のため、自動送信（auto_submit）は既定でOFFになっています。問題なく入力できることを確認したらONに切り替えられます。"
+    ]
+  },
+  "media": {
+    "accepts": ["images", "gif"],
+    "preferredOrder": ["images", "gif"],
+    "maxImages": 1,
+    "maxImageMb": 10
+  },
+  "formFields": [
+    {
+      "key": "auto_submit",
+      "type": "checkbox",
+      "label": "投稿ボタンまで自動で押す（OFFなら入力後に手動確認）",
+      "default": true,
+      "drivers": ["ext_browser"]
+    }
+  ],
+  "timeouts": {
+    "healthcheckMs": 10000,
+    "postMs": 120000
+  },
+  "captionHint": "ニコニコ静画用 タイトル(48文字以内)・説明文(1000文字以内)・タグ(最大10個, 各20文字以内)",
+  "captionSpec": {
+    "hint": "ニコニコ静画用 タイトル(48文字以内)・説明文(1000文字以内)・タグ(最大10個, 各20文字以内)",
+    "maxTitle": 48,
+    "maxCaption": 1000,
+    "maxTags": 10,
+    "defaultTags": ["オリジナル", "イラスト"]
+  }
+}

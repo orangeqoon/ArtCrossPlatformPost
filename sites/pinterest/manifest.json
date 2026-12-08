@@ -1,0 +1,78 @@
+{
+  "id": "pinterest",
+  "name": "Pinterest",
+  "coreApi": 1,
+  "version": "0.3.0",
+  "order": 40,
+  "stability": "experimental",
+  "defaultDriver": "ext_browser",
+  "drivers": [
+    { "id": "ext_browser", "label": "🌐 拡張ブラウザ（審査不要・手軽）" },
+    { "id": "official_api", "label": "🔑 公式 API v5（トークン/OAuth）" }
+  ],
+  "auth": {
+    "type": "oauth2_or_token",
+    "cookieTarget": {
+      "urls": ["https://www.pinterest.com", "https://www.pinterest.jp"],
+      "domains": ["pinterest.com", ".pinterest.com", "pinterest.jp", ".pinterest.jp"]
+    },
+    "tokenField": { "key": "access_token", "label": "Access Token (公式API方式用)", "type": "password" },
+    "setupFields": [
+      { "key": "app_id", "label": "App ID", "type": "text" },
+      { "key": "app_secret", "label": "App Secret", "type": "password" }
+    ],
+    "helpTitle": "Pinterest 認証・投稿方式ガイド",
+    "helpSteps": [
+      "【おすすめ: 🌐 拡張ブラウザ方式】普段のChromeで pinterest.com にログインしておくだけ。API申請や審査なしで動画・画像を投稿できます。",
+      "【将来用: 🔑 公式 API v5】Pinterest Developers で Access Token を取得して貼り付けるか、App ID / Secret で OAuth 連携します。"
+    ]
+  },
+  "media": {
+    "accepts": ["video_mp4", "images", "gif"],
+    "preferredOrder": ["video_mp4", "images", "gif"],
+    "maxVideoMb": 2000,
+    "maxImageMb": 20,
+    "maxImages": 1
+  },
+  "formFields": [
+    {
+      "key": "auto_submit",
+      "type": "checkbox",
+      "label": "公開ボタンまで自動で押す（OFFなら入力後に手動確認）",
+      "default": true,
+      "drivers": ["ext_browser"]
+    },
+    {
+      "key": "board_name",
+      "type": "text",
+      "label": "ボード名（任意・空欄なら投稿画面で選択）",
+      "placeholder": "例: Animation Works",
+      "drivers": ["ext_browser"]
+    },
+    {
+      "key": "board_id",
+      "type": "dynamic_select",
+      "label": "投稿先ボード (公式API用)",
+      "required": true,
+      "optionsAction": "list_boards",
+      "drivers": ["official_api"]
+    },
+    {
+      "key": "link",
+      "type": "url",
+      "label": "誘導先リンクURL（任意）",
+      "placeholder": "https://www.pixiv.net/users/..."
+    }
+  ],
+  "timeouts": {
+    "healthcheckMs": 10000,
+    "postMs": 180000
+  },
+  "captionHint": "Pinterest用：検索で見つかりやすいタイトル(100字以内)と説明文(500字以内)",
+  "captionSpec": {
+    "hint": "Pinterest用：検索で見つかりやすいタイトル(100字以内)と説明文(500字以内)",
+    "maxTitle": 100,
+    "maxCaption": 500,
+    "defaultTags": ["animation", "illustration", "digitalart"]
+  }
+}

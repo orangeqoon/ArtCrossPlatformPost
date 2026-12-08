@@ -1,0 +1,50 @@
+{
+  "url": "https://www.pixiv.net/illustration/create",
+  "initialDelayMs": 1500,
+  "fileInput": {
+    "selectors": ["input[type=\"file\"]"],
+    "timeoutMs": 15000,
+    "waitAfterMs": 2000,
+    "missingError": "Pixivのファイル選択欄が見つかりませんでした（pixiv.netにログイン済みか確認してください）"
+  },
+  "steps": [
+    {
+      "op": "fill",
+      "field": "title",
+      "selectors": [
+        "input[name=\"title\"]",
+        "input[placeholder*=\"タイトル\"]",
+        "input[placeholder*=\"title\" i]"
+      ],
+      "timeoutMs": 10000
+    },
+    {
+      "op": "fill_rich",
+      "field": "caption",
+      "selectors": [
+        "textarea[name=\"caption\"]",
+        "textarea[placeholder*=\"キャプション\"]",
+        "textarea[placeholder*=\"caption\" i]",
+        "textarea"
+      ],
+      "timeoutMs": 8000
+    },
+    {
+      "op": "fill",
+      "field": "tags_text",
+      "selectors": [
+        "input[placeholder*=\"タグ\"]",
+        "input[placeholder*=\"tag\" i]"
+      ],
+      "timeoutMs": 5000
+    }
+  ],
+  "submit": {
+    "textPattern": "^(投稿する|Post|Publish)$",
+    "waitBeforeMs": 1500,
+    "timeoutMs": 25000,
+    "waitAfterMs": 3000
+  },
+  "waitingMessage": "Pixiv投稿画面への自動入力が完了しました。内容を確認して『投稿する』ボタンを押してください。",
+  "publishedMessage": "Pixivの『投稿する』ボタンを自動クリックしました。"
+}

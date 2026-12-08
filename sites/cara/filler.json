@@ -1,0 +1,48 @@
+{
+  "url": "https://cara.app/home",
+  "initialDelayMs": 1500,
+  "preSteps": [
+    {
+      "op": "click",
+      "selectors": [
+        "button[aria-label*=\"post\" i]",
+        "button[aria-label*=\"create\" i]",
+        "a[href*=\"/post/create\"]"
+      ],
+      "textPattern": "^(New Post|Create|Post|\\+)$",
+      "timeoutMs": 4000,
+      "waitAfterMs": 800
+    }
+  ],
+  "fileInput": {
+    "selectors": [
+      "input[type=\"file\"]"
+    ],
+    "timeoutMs": 15000,
+    "waitAfterMs": 2000,
+    "missingError": "Caraのファイル選択欄が見つかりませんでした（cara.appにログイン済みか確認してください）"
+  },
+  "steps": [
+    {
+      "op": "fill_rich",
+      "field": "caption",
+      "selectors": [
+        "textarea[placeholder*=\"What\" i]",
+        "textarea[placeholder*=\"happening\" i]",
+        "textarea[placeholder*=\"caption\" i]",
+        "textarea",
+        "[contenteditable=\"true\"][role=\"textbox\"]",
+        "[contenteditable=\"true\"]"
+      ],
+      "timeoutMs": 10000
+    }
+  ],
+  "submit": {
+    "textPattern": "^(Post|Publish|投稿|Share)$",
+    "waitBeforeMs": 1500,
+    "timeoutMs": 25000,
+    "waitAfterMs": 3000
+  },
+  "waitingMessage": "Cara投稿画面への自動入力が完了しました。画像・本文を確認して『Post』ボタンを押してください。",
+  "publishedMessage": "Caraの投稿ボタンを自動クリックしました。"
+}

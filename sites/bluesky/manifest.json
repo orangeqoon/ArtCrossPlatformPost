@@ -1,0 +1,42 @@
+{
+  "id": "bluesky",
+  "name": "Bluesky",
+  "coreApi": 1,
+  "version": "1.2.0",
+  "order": 20,
+  "stability": "stable",
+  "defaultDriver": "official_api",
+  "drivers": [
+    { "id": "official_api", "label": "🔑 公式API" }
+  ],
+  "auth": {
+    "type": "credentials",
+    "fields": [
+      { "key": "handle", "label": "ハンドル (例: name.bsky.social)", "type": "text" },
+      { "key": "app_password", "label": "アプリパスワード", "type": "password" }
+    ],
+    "helpTitle": "Bluesky アプリパスワードの取得方法",
+    "helpSteps": [
+      "Bluesky の 設定 → プライバシーとセキュリティ → アプリパスワード を開く",
+      "新しいアプリパスワードを作成してコピーし、上に入力して保存"
+    ]
+  },
+  "media": {
+    "accepts": ["images"],
+    "preferredOrder": ["images"],
+    "maxImages": 4,
+    "maxImageMb": 1
+  },
+  "formFields": [],
+  "timeouts": {
+    "healthcheckMs": 15000,
+    "postMs": 60000
+  },
+  "captionHint": "Bluesky用短文（300字以内・英日併記、ハッシュタグ2〜3個）",
+  "captionSpec": {
+    "hint": "Bluesky用短文（300字以内・英日併記、ハッシュタグ2〜3個）",
+    "maxTitle": 100,
+    "maxCaption": 260,
+    "defaultTags": ["animation"]
+  }
+}

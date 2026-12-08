@@ -1,0 +1,75 @@
+{
+  "url": "https://seiga.nicovideo.jp/illust/create",
+  "initialDelayMs": 1500,
+  "fileInput": {
+    "selectors": [
+      "input[type=\"file\"]",
+      "input[name=\"image\"]"
+    ],
+    "timeoutMs": 15000,
+    "waitAfterMs": 2000,
+    "missingError": "ニコニコ静画のファイル選択欄が見つかりませんでした（seiga.nicovideo.jp にログイン済みか確認してください）"
+  },
+  "steps": [
+    {
+      "op": "fill",
+      "field": "title",
+      "selectors": [
+        "input[name=\"title\"]",
+        "input[id*=\"title\" i]",
+        "input[placeholder*=\"タイトル\"]"
+      ],
+      "timeoutMs": 10000
+    },
+    {
+      "op": "fill_rich",
+      "field": "comment",
+      "selectors": [
+        "textarea[name=\"comment\"]",
+        "textarea[name=\"description\"]",
+        "textarea[id*=\"comment\" i]",
+        "textarea[placeholder*=\"説明\"]",
+        "textarea"
+      ],
+      "timeoutMs": 8000
+    },
+    {
+      "op": "fill",
+      "field": "tags_text",
+      "selectors": [
+        "input[name=\"tag\"]",
+        "input[name=\"tags\"]",
+        "input[id*=\"tag\" i]",
+        "input[placeholder*=\"タグ\"]"
+      ],
+      "timeoutMs": 5000
+    },
+    {
+      "op": "select_option",
+      "selectors": [
+        "select#category",
+        "select[name=\"category\"]"
+      ],
+      "textPattern": "^オリジナル$",
+      "timeoutMs": 5000,
+      "waitAfterMs": 400,
+      "optional": false
+    }
+  ],
+  "submit": {
+    "selectors": [
+      "a.btn.submit",
+      "a.submit",
+      ".btn.big.submit",
+      "button[type=\"submit\"]",
+      "input[type=\"submit\"]"
+    ],
+    "textPattern": "^(投稿規約に同意して投稿する|投稿する|登録する|公開する|Post)$",
+    "waitBeforeMs": 1500,
+    "timeoutMs": 25000,
+    "clickAfterResponse": true,
+    "waitAfterMs": 0
+  },
+  "waitingMessage": "ニコニコ静画の投稿画面への自動入力が完了しました。カテゴリ・タグ・内容を確認して投稿ボタンを押してください。",
+  "publishedMessage": "ニコニコ静画の投稿ボタンを自動クリックしました。"
+}

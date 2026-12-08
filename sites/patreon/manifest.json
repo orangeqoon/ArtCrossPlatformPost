@@ -1,0 +1,66 @@
+{
+  "id": "patreon",
+  "name": "Patreon",
+  "coreApi": 1,
+  "version": "0.1.2",
+  "order": 60,
+  "stability": "experimental",
+  "defaultDriver": "ext_browser",
+  "drivers": [
+    { "id": "ext_browser", "label": "🌐 拡張ブラウザ（公式投稿画面・推奨）" }
+  ],
+  "auth": {
+    "type": "cookie",
+    "defaultDomain": ".patreon.com",
+    "cookieTarget": {
+      "urls": ["https://www.patreon.com"],
+      "domains": ["patreon.com", ".patreon.com", "www.patreon.com"]
+    },
+    "siteUrl": "https://www.patreon.com",
+    "loginUrl": "https://www.patreon.com/login",
+    "helpTitle": "Patreon の投稿方式と設定",
+    "helpSteps": [
+      "【🌐 拡張ブラウザ方式】普段の Chrome で patreon.com にログインしておくだけで、投稿作成画面（/posts/new）を開いて画像・タイトル・本文・公開範囲（Public）を自動入力します。",
+      "初回は実機DOM（公開範囲・タグ・Publishボタン）の確認のため、自動送信（auto_submit）は既定でOFFになっています。"
+    ]
+  },
+  "media": {
+    "accepts": ["images", "gif"],
+    "preferredOrder": ["images", "gif"],
+    "maxImages": 1,
+    "maxImageMb": 200
+  },
+  "formFields": [
+    {
+      "key": "audience",
+      "type": "select",
+      "label": "公開範囲 (Audience)",
+      "options": [
+        { "value": "Public", "label": "Public（全員公開）" },
+        { "value": "Free members", "label": "Free members（無料会員）" },
+        { "value": "Paid members", "label": "Paid members（有料支援者のみ）" }
+      ],
+      "default": "Public",
+      "drivers": ["ext_browser"]
+    },
+    {
+      "key": "auto_submit",
+      "type": "checkbox",
+      "label": "公開ボタンまで自動で押す（OFFなら入力後に手動確認）",
+      "default": true,
+      "drivers": ["ext_browser"]
+    }
+  ],
+  "timeouts": {
+    "healthcheckMs": 10000,
+    "postMs": 120000
+  },
+  "captionHint": "Patreon用 タイトル・本文（英語+日本語）・タグ(最大50個, 各25文字以内)",
+  "captionSpec": {
+    "hint": "Patreon用 タイトル・本文（英語+日本語）・タグ(最大50個, 各25文字以内)",
+    "maxTitle": 120,
+    "maxCaption": 5000,
+    "maxTags": 50,
+    "defaultTags": ["art", "illustration"]
+  }
+}

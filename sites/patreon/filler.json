@@ -1,0 +1,76 @@
+{
+  "url": "https://www.patreon.com/posts/new",
+  "initialDelayMs": 2000,
+  "preSteps": [
+    {
+      "op": "click",
+      "selectors": [
+        "button[data-tag*=\"image\" i]",
+        "[data-tag*=\"post-type-image\" i]",
+        "button[aria-label*=\"image\" i]",
+        "button[aria-label*=\"画像\"]"
+      ],
+      "textPattern": "^(Image|Images|画像|写真|Add image)$",
+      "timeoutMs": 8000,
+      "waitAfterMs": 1200,
+      "optional": false
+    }
+  ],
+  "fileInput": {
+    "selectors": [
+      "input[type=\"file\"][accept*=\"image\" i]",
+      "[data-tag*=\"image\" i] input[type=\"file\"]",
+      "[data-tag*=\"media\" i] input[type=\"file\"]"
+    ],
+    "timeoutMs": 15000,
+    "waitAfterMs": 2500,
+    "missingError": "Patreonの画像投稿用ファイル選択欄が見つかりませんでした（Image形式ボタンが押せていない可能性があります）"
+  },
+  "steps": [
+    {
+      "op": "fill",
+      "field": "title",
+      "selectors": [
+        "input[name=\"title\"]",
+        "textarea[name=\"title\"]",
+        "input[placeholder*=\"title\" i]",
+        "textarea[placeholder*=\"title\" i]",
+        "[data-tag*=\"post-title\" i] input",
+        "[data-tag*=\"post-title\" i] textarea"
+      ],
+      "timeoutMs": 10000
+    },
+    {
+      "op": "fill_rich",
+      "field": "body",
+      "selectors": [
+        "[data-tag*=\"post-body\" i] [contenteditable=\"true\"]",
+        "div.ProseMirror[contenteditable=\"true\"]",
+        "[contenteditable=\"true\"][role=\"textbox\"]",
+        "[contenteditable=\"true\"]",
+        "textarea[placeholder*=\"caption\" i]"
+      ],
+      "timeoutMs": 8000
+    },
+    {
+      "op": "select_option",
+      "field": "audience",
+      "choiceSelector": "label, [role='radio'], button[role='radio'], [data-tag*='audience' i] button, [data-tag*='access' i] button",
+      "timeoutMs": 4000,
+      "waitAfterMs": 500,
+      "optional": true
+    }
+  ],
+  "submit": {
+    "selectors": [
+      "button[data-tag*=\"publish\" i]",
+      "button[data-tag*=\"submit\" i]"
+    ],
+    "textPattern": "^(Publish now|Publish|公開する|今すぐ公開)$",
+    "waitBeforeMs": 1500,
+    "timeoutMs": 25000,
+    "waitAfterMs": 3000
+  },
+  "waitingMessage": "Patreon投稿画面への自動入力が完了しました。公開範囲（Public）やタグを確認して『Publish』ボタンを押してください。",
+  "publishedMessage": "Patreonの公開ボタンを自動クリックしました。"
+}
